@@ -1,0 +1,92 @@
+{
+  "info": {
+    "name": "Track B - Blog API",
+    "_postman_id": "d8f7b3e2-2f18-4b2c-9f1c-1c2a3b4d5e6f",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000"
+    },
+    {
+      "key": "authorId",
+      "value": "PASTE_USER_ID_HERE"
+    },
+    {
+      "key": "postId",
+      "value": "PASTE_POST_ID_HERE"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Create user",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Sagar Singh\",\n  \"email\": \"sagar@example.com\"\n}"
+        },
+        "url": "{{baseUrl}}/users"
+      }
+    },
+    {
+      "name": "List users",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/users"
+      }
+    },
+    {
+      "name": "Create post",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"My First MongoDB Post\",\n  \"content\": \"This post is stored persistently in MongoDB Atlas.\",\n  \"authorId\": \"{{authorId}}\"\n}"
+        },
+        "url": "{{baseUrl}}/posts"
+      }
+    },
+    {
+      "name": "Get all posts (populated author)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/posts"
+      }
+    },
+    {
+      "name": "Top 3 recent posts",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/posts/recent"
+      }
+    },
+    {
+      "name": "Delete post",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/posts/{{postId}}"
+      }
+    }
+  ]
+}
